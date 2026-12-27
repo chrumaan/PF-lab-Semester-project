@@ -1,6 +1,6 @@
 // SkyDesk - Airline Ticket Booking System | PF Lab, IST Islamabad
 // Muhammad Rumaan (260201080)  | Hajra Asif (260201014)
-// Aroosh Aamir (260201055)     | Soumya Iqbal (260201018)
+// Aroosh Aamir (260201055)     | Somia Iqbal (260201018)
 
 // PART 1 - Muhammad Rumaan | Flights, buttons and main loop
 #include <raylib.h>
@@ -226,7 +226,7 @@ void booking(){
     if(button("Confirm booking",550,499,360)) confirmBooking();
 }
 
-// PART 3B - Soumya Iqbal | Ticket and cancellation
+// PART 3B - Somia Iqbal | Ticket and cancellation
 void drawTicket(){
     // Read the details of the selected flight and seat.
     DrawRectangle(90,115,800,345,WHITE);
