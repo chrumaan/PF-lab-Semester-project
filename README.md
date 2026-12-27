@@ -22,7 +22,7 @@ This project was developed as a first-semester Programming Fundamentals lab proj
 | Muhammad Rumaan | 260201080 | Flights, buttons and main loop |
 | Hajra Asif | 260201014 | Seat selection and Auto Seat |
 | Aroosh Aamir | 260201055 | Passenger details and file handling |
-| Soumya Iqbal | 260201018 | Ticket display and cancellation |
+| Somia Iqbal | 260201018 | Ticket display and cancellation |
 
 ## 🚀 Features
 
@@ -195,7 +195,7 @@ The program automatically loads previous booking records whenever it starts.
 | Part 1 | Muhammad Rumaan | 5–96 |
 | Part 2 | Hajra Asif | 97–155 |
 | Part 3A | Aroosh Aamir | 156–228 |
-| Part 3B | Soumya Iqbal | 229–279 |
+| Part 3B | Somia Iqbal | 229–279 |
 
 ## 🎯 Project Objectives
 
@@ -226,6 +226,6 @@ SkyDesk demonstrates how basic C++ programming concepts can be combined to devel
 
 ---
 
-**Developed by Muhammad Rumaan, Hajra Asif, Aroosh Aamir and Soumya Iqbal**
+**Developed by Muhammad Rumaan, Hajra Asif, Aroosh Aamir and Somia Iqbal**
 
 **Institute of Space Technology, Islamabad | BS Computer Science | 2026**
