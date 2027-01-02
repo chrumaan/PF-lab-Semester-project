@@ -95,7 +95,92 @@ int main(){
 }
 
 // PART 2 - Hajra Asif | Seat map and Auto Seat
+// PART 2 - Hajra Asif | Seat map and Auto Seat
+string seatName(int n){
+    string letters="ABCDEF";
+    int row=n/6+1;
+    int col=n%6;
+    return to_string(row)+letters[col];
+}
 
+// Search from 1A to 6F. Stop at the first free seat.
+void autoSeat(){
+    seat=-1;
+    for(int i=0;i<36;i++){
+        if(owner[flight][i]==""){
+            seat=i;
+            msg="";
+            return;
+        }
+    }
+    msg="Flight full. Try another flight.";
+}
+
+// Draw one seat and check if the user clicked it.
+void drawSeat(int i){
+    int x=65+(i%6)*65;
+    int y=233+(i/6)*46;
+    if(i%6>=3) x+=24;
+    DrawRectangle(x,y,54,36,SKYBLUE);
+    if(owner[flight][i]!="") DrawRectangle(x,y,54,36,GOLD);
+    if(i==seat) DrawRectangle(x,y,54,36,LIME);
+    DrawText(seatName(i).c_str(),x+15,y+9,18,BLACK);
+    if(clicked(x,y,54,36)){
+        seat=i;
+        msg="";
+        // A gold seat opens its saved ticket.
+        if(owner[flight][i]!="") screen=3;
+    }
+}
+
+void seats(){
+    DrawText(city[flight].c_str(),40,100,32,DARKBLUE);
+    DrawText(code[flight].c_str(),238,107,21,DARKGRAY);
+    DrawText(depart[flight].c_str(),333,107,21,DARKGRAY);
+    DrawRectangle(40,158,455,415,WHITE);
+    DrawText("Choose a seat",65,182,24,BLACK);
+    if(button("Auto Seat",330,172,140)) autoSeat();
+
+    // Each row has six seats. Leave an aisle after column C.
+    for(int i=0;i<36;i++){
+        drawSeat(i);
+    }
+    DrawRectangle(65,530,15,15,SKYBLUE);
+    DrawText("Free",87,528,18,DARKGRAY);
+    DrawRectangle(168,530,15,15,LIME);
+    DrawText("Selected",190,528,18,DARKGRAY);
+    DrawRectangle(307,530,15,15,GOLD);
+    DrawText("View ticket",329,528,18,DARKGRAY);
+    if(button("All flights",790,94,150)) screen=1;
+}
+
+// PART 3A - Aroosh Aamir | Passenger, fare and booking file
+// Each line contains flight index, seat index and passenger name.
+// A dash in place of the name cancels that booking.
+void load(){
+    ifstream file("skydesk_simple.txt");
+    int f,s;
+    string person;
+    while(file>>f>>s){
+        file.ignore(); // Skip the space before the name.
+        getline(file,person);
+        if(f>=0 && f<4 && s>=0 && s<36){
+            if(person=="-") person="";
+            owner[f][s]=person;
+        }
+    }
+}
+
+bool save(string person){
+    ofstream file("skydesk_simple.txt",ios::app);
+    file<<flight<<" "<<seat<<" "<<person<<"\n";
+    file.close();
+    if(!file){
+        msg="Could not save. Check folder.";
+        return false;
+    }
+    return true;
+}
 // Let the passenger type a name or press Backspace.
 void readName(){
     int key=GetCharPressed();
